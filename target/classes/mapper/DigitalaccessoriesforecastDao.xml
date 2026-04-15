@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.DigitalaccessoriesforecastDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.DigitalaccessoriesforecastEntity" id="digitalaccessoriesforecastMap">
+        <result property="accessoryname" column="accessoryname"/>
+        <result property="brand" column="brand"/>
+        <result property="price" column="price"/>
+        <result property="sales" column="sales"/>
+        <result property="userid" column="userid"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.DigitalaccessoriesforecastVO" >
+		SELECT * FROM digitalaccessoriesforecast  digitalaccessoriesforecast         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.DigitalaccessoriesforecastVO" >
+		SELECT  digitalaccessoriesforecast.* FROM digitalaccessoriesforecast  digitalaccessoriesforecast 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.DigitalaccessoriesforecastView" >
+
+		SELECT  digitalaccessoriesforecast.* FROM digitalaccessoriesforecast  digitalaccessoriesforecast 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.DigitalaccessoriesforecastView" >
+		SELECT * FROM digitalaccessoriesforecast  digitalaccessoriesforecast <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>

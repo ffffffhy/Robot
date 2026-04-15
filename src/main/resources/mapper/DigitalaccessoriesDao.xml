@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yb.dao.DigitalaccessoriesDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.yb.entity.DigitalaccessoriesEntity" id="digitalaccessoriesMap">
+        <result property="accessoryname" column="accessoryname"/>
+        <result property="accessorytype" column="accessorytype"/>
+        <result property="brand" column="brand"/>
+        <result property="model" column="model"/>
+        <result property="material" column="material"/>
+        <result property="sales" column="sales"/>
+        <result property="accessorydescription" column="accessorydescription"/>
+        <result property="peijiantupian" column="peijiantupian"/>
+        <result property="dianpumingcheng" column="dianpumingcheng"/>
+        <result property="onelimittimes" column="onelimittimes"/>
+        <result property="alllimittimes" column="alllimittimes"/>
+        <result property="price" column="price"/>
+        <result property="sfsh" column="sfsh"/>
+        <result property="shhf" column="shhf"/>
+        <result property="thumbsupnum" column="thumbsupnum"/>
+        <result property="crazilynum" column="crazilynum"/>
+        <result property="clicktime" column="clicktime"/>
+        <result property="clicknum" column="clicknum"/>
+        <result property="discussnum" column="discussnum"/>
+        <result property="totalscore" column="totalscore"/>
+        <result property="onshelves" column="onshelves"/>
+        <result property="storeupnum" column="storeupnum"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.yb.entity.vo.DigitalaccessoriesVO" >
+		SELECT * FROM digitalaccessories  digitalaccessories         
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.yb.entity.vo.DigitalaccessoriesVO" >
+		SELECT  digitalaccessories.* FROM digitalaccessories  digitalaccessories 	
+ 		<where>${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.yb.entity.view.DigitalaccessoriesView" >
+
+		SELECT  digitalaccessories.* FROM digitalaccessories  digitalaccessories 	        
+        <where>${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.yb.entity.view.DigitalaccessoriesView" >
+		SELECT * FROM digitalaccessories  digitalaccessories <where>${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
